@@ -7,10 +7,11 @@ public class checkroll : MonoBehaviour
     Rigidbody body;
     int number;
     public textcontroller text;
+    private Vector3 startingPosition;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        startingPosition = transform.position;
     }
 
     // Update is called once per frame
@@ -76,5 +77,10 @@ public class checkroll : MonoBehaviour
         */
             text.SetNumber(number);
         }
+    }
+
+    public void resetPosition()
+    {
+        transform.position = startingPosition;
     }
 }
