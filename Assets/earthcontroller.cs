@@ -1,4 +1,4 @@
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 
 public class earthcontroller : MonoBehaviour
@@ -28,6 +28,9 @@ public class earthcontroller : MonoBehaviour
             if (transform.position.z >= 100)
             {
                 transform.Translate(0.0f, 0.0f, -50.0f);
+                input1.text = "☐";
+                input2.text = "☐";
+                answer.text = "☐";
             }
         }
         

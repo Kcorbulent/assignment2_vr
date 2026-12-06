@@ -22,33 +22,58 @@ public class checkroll : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         body = GetComponent<Rigidbody>();
-        print(collision.gameObject.tag);
         if (collision.gameObject.CompareTag("dicefloor"))
         {
-            if (Mathf.Abs(body.rotation.x) % 360 < 10 && Mathf.Abs(body.rotation.z) % 360 < 10)
-            {
-                number = 2;
-            }
-            else if (Mathf.Abs(body.rotation.x) -90 % 360 < 10 && Mathf.Abs(body.rotation.y) % 360 < 10)
-            {
-                number = 6;
-            }
-            else if (Mathf.Abs(body.rotation.x) - 180 % 360 < 10 && Mathf.Abs(body.rotation.z) % 360 < 10)
-            {
-                number = 5;
-            }
-            else if (Mathf.Abs(body.rotation.x) - 270 % 360 < 10 && Mathf.Abs(body.rotation.y) % 360 < 10)
+            if (collision.thisCollider.layerOverridePriority == 6)
             {
                 number = 1;
             }
-            else if (Mathf.Abs(body.rotation.x) % 360 < 10 && Mathf.Abs(body.rotation.z) % 360 - 90 < 10)
+            else if (collision.thisCollider.layerOverridePriority == 5)
             {
-                number = 4;
+                number = 2;
             }
-            else
+            else if (collision.thisCollider.layerOverridePriority == 4)
             {
                 number = 3;
             }
+            else if (collision.thisCollider.layerOverridePriority == 3)
+            {
+                number = 4;
+            }
+            else if (collision.thisCollider.layerOverridePriority == 2)
+            {
+                number = 5;
+            }
+            else if (collision.thisCollider.layerOverridePriority == 1)
+            {
+                number = 6;
+            }
+            /*
+        if (Mathf.Abs(body.rotation.x) % 360 < 10 && Mathf.Abs(body.rotation.z) % 360 < 10)
+        {
+            number = 2;
+        }
+        else if (Mathf.Abs(body.rotation.x) -90 % 360 < 10 && Mathf.Abs(body.rotation.y) % 360 < 10)
+        {
+            number = 6;
+        }
+        else if (Mathf.Abs(body.rotation.x) - 180 % 360 < 10 && Mathf.Abs(body.rotation.z) % 360 < 10)
+        {
+            number = 5;
+        }
+        else if (Mathf.Abs(body.rotation.x) - 270 % 360 < 10 && Mathf.Abs(body.rotation.y) % 360 < 10)
+        {
+            number = 1;
+        }
+        else if (Mathf.Abs(body.rotation.x) % 360 < 10 && Mathf.Abs(body.rotation.z) % 360 - 90 < 10)
+        {
+            number = 4;
+        }
+        else
+        {
+            number = 3;
+        }
+        */
             text.SetNumber(number);
         }
     }
