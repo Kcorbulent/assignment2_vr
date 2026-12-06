@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -19,6 +19,21 @@ public class textcontroller : MonoBehaviour
 
     public void SetNumber(int number)
     {
-        text.text = number.ToString();
+            text.text = number.ToString();
+    }
+    public void SetAnswer(int number)
+    {
+        if (text.text == "☐")
+        {
+            text.text = "";
+        }
+        if (number == -1)
+        {
+            text.text = "☐";
+        }
+        else
+        {
+            text.text += number.ToString();
+        }
     }
 }
